@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How MAPLE works: the user interface, control system, drive, power and mechanical design, with key specifications and parts.">
+  <meta name="theme-color" content="#1d4ed8">
+  <title>Inside MAPLE · MAPLE — ED1B Team 1</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/js/script.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../index.html"><strong>MAPLE</strong><span>ED1B · Team 1</span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <ul>
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../about/index.html">About</a></li>
+      <li><a href="../team/index.html">Team</a></li>
+      <li><a href="../system/index.html" aria-current="page">System</a></li>
+      <li><a href="../schedule/index.html">Schedule</a></li>
+      <li><a href="../documentation/index.html">Documentation</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<section class="page-head">
+  <div class="container">
+    <p class="eyebrow">ED1B · Team 1</p>
+    <h1>Inside MAPLE</h1>
+    <p>A 22.6-inch display, six buttons, two motors and a Raspberry Pi — the parts that make a guide robot.</p>
+  </div>
+</section><main id="main" class="container">
+  <section class="section split">
+    <div>
+      <p class="kicker">How it works</p>
+      <h2>From button press to classroom.</h2>
+      <ol class="steps" style="grid-template-columns:1fr">
+        <li>
+          <h3>Choose a destination</h3>
+          <p>The visitor presses one of six buttons on the top panel. Each button is labelled with a destination on that floor.</p>
+        </li>
+        <li>
+          <h3>Drive and watch</h3>
+          <p>The control system plans the route, and the two drive wheels move the robot along it. Distance sensors watch for walls and people.</p>
+        </li>
+        <li>
+          <h3>Guide and return</h3>
+          <p>The display shows the way and event information during the walk. After arrival, MAPLE returns to its patrol route for the next visitor.</p>
+        </li>
+      </ol>
+    </div>
+    <figure class="figure">
+      <img src="../assets/img/sketch-guide.jpg" alt="Concept sketch: the robot guides a visitor to the computer lab.">
+      <figcaption>Concept sketch by the team: “The robot guides me to the location.”</figcaption>
+    </figure>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <p class="kicker">Subsystems</p>
+      <h2>Inside MAPLE</h2>
+      <p class="lead">Five groups of parts, mounted on one aluminum frame.</p>
+    </div>
+    <div class="cards cards-5">
+      <div class="card">
+        <h3>User interface</h3>
+        <p>An angled 22.6-inch display, six destination buttons and an emergency stop on top of the robot.</p>
+      </div>
+      <div class="card">
+        <h3>Control</h3>
+        <p>A Raspberry Pi 3B for guidance and the screen, an Arduino Uno for the motors and sensors, and two IBT-2 motor drivers.</p>
+      </div>
+      <div class="card">
+        <h3>Drive</h3>
+        <p>Two driven wheels and two passive support wheels, with motors and brackets under the chassis.</p>
+      </div>
+      <div class="card">
+        <h3>Power</h3>
+        <p>A wall outlet feeds a 12 V supply for the motors and a 5 V supply for the control system, display and lights.</p>
+      </div>
+      <div class="card">
+        <h3>Mechanical</h3>
+        <p>A 20 × 20 mm aluminum-extrusion frame, MDF side panels, an acrylic front panel with the ICT logo and M4 fasteners.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <p class="kicker">Specifications</p>
+      <h2>Key numbers</h2>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <caption>MAPLE at a glance</caption>
+        <thead>
+          <tr><th scope="col">Item</th><th scope="col">Value</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Robot type</strong></td><td>Indoor guide robot, one unit per floor</td></tr>
+          <tr><td><strong>Display</strong></td><td>22.6-inch, angled, height-adjustable</td></tr>
+          <tr><td><strong>Input</strong></td><td>Six destination buttons, emergency stop</td></tr>
+          <tr><td><strong>Control</strong></td><td>Raspberry Pi 3B and Arduino Uno</td></tr>
+          <tr><td><strong>Motor drivers</strong></td><td>2 × IBT-2 (HW-039)</td></tr>
+          <tr><td><strong>Drive</strong></td><td>2 drive wheels, 2 passive support wheels</td></tr>
+          <tr><td><strong>Power</strong></td><td>12 V 4.2 A for drive, 5 V 3.0 A for control and display</td></tr>
+          <tr><td><strong>Frame</strong></td><td>20 × 20 mm aluminum extrusion, MDF and acrylic panels</td></tr>
+          <tr><td><strong>Sensors</strong></td><td>Obstacle detection for walls and people</td></tr>
+          <tr><td><strong>Target cost</strong></td><td>¥91,250 per robot</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <p class="kicker">Parts</p>
+      <h2>What is on the robot</h2>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <caption>Selected parts from the bill of materials</caption>
+        <thead>
+          <tr><th scope="col">Module</th><th scope="col">Part</th><th scope="col">Purpose</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Mechanical</td><td>Aluminum extrusion, 20 × 20 mm</td><td>Frame that carries every other part</td></tr>
+          <tr><td>Mechanical</td><td>MDF side panels</td><td>Enclose the chassis</td></tr>
+          <tr><td>Mechanical</td><td>Acrylic front panel with ICT logo</td><td>Front face and school identity</td></tr>
+          <tr><td>Mechanical</td><td>M4 screws, nuts, washers and slot nuts</td><td>Fastening the frame and panels</td></tr>
+          <tr><td>Drive</td><td>Drive wheels ×2</td><td>Move the robot</td></tr>
+          <tr><td>Drive</td><td>Passive support wheels ×2</td><td>Keep the chassis stable</td></tr>
+          <tr><td>Drive</td><td>Motors and motor brackets ×2</td><td>Power the drive wheels</td></tr>
+          <tr><td>Display</td><td>22.6-inch display (PLB2409HDS-B1)</td><td>Guidance and event information</td></tr>
+          <tr><td>Display</td><td>Display mounting hardware</td><td>Hold the angled screen</td></tr>
+          <tr><td>Input</td><td>Destination buttons ×6</td><td>Choose a destination</td></tr>
+          <tr><td>Input</td><td>Emergency stop button</td><td>Stop the robot immediately</td></tr>
+          <tr><td>Control</td><td>Raspberry Pi 3B</td><td>Guidance and display control</td></tr>
+          <tr><td>Control</td><td>Arduino Uno</td><td>Motor and sensor control</td></tr>
+          <tr><td>Control</td><td>IBT-2 motor drivers ×2</td><td>Drive the two motors</td></tr>
+          <tr><td>Control</td><td>Infrared sensor</td><td>Detect obstacles</td></tr>
+          <tr><td>Power</td><td>12 V 4.2 A supply (ESP10-50-12)</td><td>Motor power</td></tr>
+          <tr><td>Power</td><td>5 V 3.0 A supply (ESP10-15-5)</td><td>Control, display and LED power</td></tr>
+          <tr><td>Power</td><td>Main switch and AC input</td><td>Turn the robot on and off</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note">
+      <p>The complete bill of materials, with sizes, quantities and prices, is kept with the project files.</p>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p><strong>ED1B Team 1 — MAPLE</strong><br><small>Your way, our mission.</small></p>
+    <div class="footer-links">
+      <a href="../documentation/index.html">Documentation</a>
+      <a href="https://github.com/ED1BTeam1/documents">GitHub repository</a>
+      <a href="https://ed1bteam1.github.io/documents/">Live site</a>
+    </div>
+    <p><small>© 2026 ED1B Team 1</small></p>
+  </div>
+</footer>
+</body>
+</html>

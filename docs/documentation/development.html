@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Environment, assembly, testing, operation, maintenance and troubleshooting for the MAPLE prototype.">
+  <meta name="theme-color" content="#1d4ed8">
+  <title>Development & Operations Guide · MAPLE — ED1B Team 1</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/js/script.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../index.html"><strong>MAPLE</strong><span>ED1B · Team 1</span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <ul>
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../about/index.html">About</a></li>
+      <li><a href="../team/index.html">Team</a></li>
+      <li><a href="../system/index.html">System</a></li>
+      <li><a href="../schedule/index.html">Schedule</a></li>
+      <li><a href="../documentation/index.html" aria-current="page">Documentation</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main" class="container">
+  <div class="doc-layout">
+    <aside class="doc-nav" aria-label="Documentation">
+      <p>Documentation</p>
+      <ul>
+        <li><a href="../documentation/index.html">Overview</a></li>
+        <li><a href="../documentation/project-overview.html">Project Overview</a></li>
+        <li><a href="../documentation/requirements.html">Requirements</a></li>
+        <li><a href="../documentation/design.html">Design</a></li>
+        <li><a href="../documentation/development.html" aria-current="page">Development & Operations</a></li>
+      </ul>
+    </aside>
+    <article class="doc-body">
+<p class="crumbs"><a href="../documentation/index.html">Documentation</a> / Development &amp; Operations Guide</p>
+<h1>Development &amp; Operations Guide</h1>
+<p class="lead">The environment, the build order, the tests and the daily routine for running MAPLE. This is the planned procedure for Phase 2 and is updated as the prototype changes.</p>
+
+<h2>Environment</h2>
+<ul>
+  <li><strong>Arduino</strong> — Arduino IDE (or the Arduino toolchain) on a PC, connected to the Arduino Uno by USB.</li>
+  <li><strong>Raspberry Pi</strong> — Raspberry Pi OS on the Raspberry Pi 3B, with the team’s guidance program and the display output.</li>
+  <li><strong>Hardware</strong> — 12 V 4.2 A and 5 V 3.0 A supplies, two IBT-2 drivers, motor and sensor wiring.</li>
+  <li><strong>Files</strong> — the program, the bill of materials and this documentation are kept with the project.</li>
+</ul>
+
+<h2>Build and assembly order</h2>
+<ol>
+  <li>Cut and assemble the aluminum-extrusion frame.</li>
+  <li>Fit the MDF side panels and the acrylic front panel.</li>
+  <li>Mount the drive motors, brackets, drive wheels and passive support wheels.</li>
+  <li>Mount the control board, Raspberry Pi, Arduino and motor drivers inside the chassis.</li>
+  <li>Fit the display mount, the display, the destination buttons and the emergency stop.</li>
+  <li>Wire power: AC input and switch, 12 V to the drivers, 5 V to the control system, display and LED.</li>
+  <li>Power on and test each subsystem before the first drive.</li>
+</ol>
+
+<h2>Testing plan</h2>
+<ol>
+  <li><strong>Bench test</strong> — each motor turns in both directions under the motor driver.</li>
+  <li><strong>Sensor test</strong> — the robot stops when an obstacle is placed in front of it.</li>
+  <li><strong>Button test</strong> — each of the six destination buttons selects the right destination.</li>
+  <li><strong>Guide run</strong> — the robot completes a route to a classroom and returns to patrol.</li>
+  <li><strong>Endurance</strong> — the robot runs for a full visiting session on one charge.</li>
+  <li><strong>Rehearsal</strong> — a full open-campus walk-through with the poster and the video.</li>
+</ol>
+
+<h2>Operation</h2>
+<ul>
+  <li><strong>Before the event</strong> — charge the battery, check the wheels and fasteners, switch on and run one test route.</li>
+  <li><strong>During the event</strong> — keep the patrol route clear, watch the robot during busy periods, and use the emergency stop if needed.</li>
+  <li><strong>After the event</strong> — switch off, charge, clean the panels and record any faults.</li>
+</ul>
+
+<h2>Maintenance</h2>
+<ul>
+  <li>Check M4 fasteners and slot nuts after every event.</li>
+  <li>Check the drive and support wheels for wear and debris.</li>
+  <li>Charge and store the battery as recommended; replace it when runtime drops.</li>
+  <li>Keep the sensors and the display clean.</li>
+  <li>Update the program and this documentation when the behaviour changes.</li>
+</ul>
+
+<h2>Troubleshooting</h2>
+<div class="table-wrap">
+  <table>
+    <caption>First checks</caption>
+    <thead>
+      <tr><th scope="col">Symptom</th><th scope="col">Check</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>The robot does not move</td><td>Main switch, 12 V supply, motor-driver wiring and the emergency stop.</td></tr>
+      <tr><td>The display stays blank</td><td>5 V supply, the video cable and the Raspberry Pi power.</td></tr>
+      <tr><td>The robot stops too often</td><td>Sensor alignment, obstacles left in the patrol route.</td></tr>
+      <tr><td>Buttons do not respond</td><td>Button wiring and the common ground to the control board.</td></tr>
+      <tr><td>One wheel does not turn</td><td>Motor leads and the IBT-2 driver for that side.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<a class="back-link" href="../documentation/index.html">← Back to documentation</a>
+    </article>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p><strong>ED1B Team 1 — MAPLE</strong><br><small>Your way, our mission.</small></p>
+    <div class="footer-links">
+      <a href="../documentation/index.html">Documentation</a>
+      <a href="https://github.com/ED1BTeam1/documents">GitHub repository</a>
+      <a href="https://ed1bteam1.github.io/documents/">Live site</a>
+    </div>
+    <p><small>© 2026 ED1B Team 1</small></p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The MAPLE design: user interface, control, drive, power, mechanical design and guidance flow.">
+  <meta name="theme-color" content="#1d4ed8">
+  <title>Design Documents · MAPLE — ED1B Team 1</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/js/script.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../index.html"><strong>MAPLE</strong><span>ED1B · Team 1</span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <ul>
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../about/index.html">About</a></li>
+      <li><a href="../team/index.html">Team</a></li>
+      <li><a href="../system/index.html">System</a></li>
+      <li><a href="../schedule/index.html">Schedule</a></li>
+      <li><a href="../documentation/index.html" aria-current="page">Documentation</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main" class="container">
+  <div class="doc-layout">
+    <aside class="doc-nav" aria-label="Documentation">
+      <p>Documentation</p>
+      <ul>
+        <li><a href="../documentation/index.html">Overview</a></li>
+        <li><a href="../documentation/project-overview.html">Project Overview</a></li>
+        <li><a href="../documentation/requirements.html">Requirements</a></li>
+        <li><a href="../documentation/design.html" aria-current="page">Design</a></li>
+        <li><a href="../documentation/development.html">Development & Operations</a></li>
+      </ul>
+    </aside>
+    <article class="doc-body">
+<p class="crumbs"><a href="../documentation/index.html">Documentation</a> / Design Documents</p>
+<h1>Design Documents</h1>
+<p class="lead">How the pieces fit together: the interface a visitor touches, the electronics that move the robot, and the frame that holds everything.</p>
+
+<h2>System overview</h2>
+<p>MAPLE is organised into five groups:</p>
+<ul>
+  <li><strong>User interface</strong> — display, destination buttons, emergency stop.</li>
+  <li><strong>Control</strong> — Raspberry Pi 3B, Arduino Uno and two IBT-2 motor drivers.</li>
+  <li><strong>Drive</strong> — two driven wheels, two passive support wheels and two motors.</li>
+  <li><strong>Power</strong> — AC input, main switch, 12 V and 5 V supplies.</li>
+  <li><strong>Mechanical</strong> — aluminum-extrusion frame, MDF and acrylic panels, fasteners.</li>
+</ul>
+
+<h2>User interface</h2>
+<p>The front of the robot carries a 22.6-inch display (PLB2409HDS-B1) on an angled mount, so a visitor standing in front of the robot can read it. Six destination buttons sit on the top panel, next to a top-mounted emergency stop button.</p>
+<div class="figure">
+  <img src="../assets/img/sketch-guide.jpg" alt="Concept sketch: the robot guides a visitor to the computer lab.">
+  <figcaption>Concept sketch: guidance to a classroom.</figcaption>
+</div>
+
+<h2>Control</h2>
+<p>The Raspberry Pi 3B runs the guidance and the display. The Arduino Uno handles the motors and reads the sensors. Two IBT-2 (HW-039) motor drivers take the low-power control signals and switch power to the left and right motors.</p>
+<p>Signal wires connect the button panel and the sensors; a communication cable links the Raspberry Pi and the Arduino; a video cable feeds the display.</p>
+
+<h2>Drive and mechanical design</h2>
+<p>The chassis is built from MISUMI 20 × 20 mm aluminum extrusion, with MDF side panels and an acrylic front panel carrying the ICT logo. Two drive wheels with motors and brackets sit under the frame, with two passive support wheels keeping it stable.</p>
+<p>M4 screws, nuts, washers and slot nuts hold the frame and panels together, and a monitor frame in the same extrusion holds the display.</p>
+
+<h2>Power design</h2>
+<ul>
+  <li><strong>AC input</strong> — wall outlet plug, AC cord, main power switch.</li>
+  <li><strong>12 V 4.2 A</strong> — MISUMI ESP10-50-12, feeding the two IBT-2 motor drivers.</li>
+  <li><strong>5 V 3.0 A</strong> — MISUMI ESP10-15-5, feeding the Raspberry Pi, the Arduino, the display and the status LED.</li>
+  <li><strong>Wiring</strong> — separate leads for motor power, logic power, display power and indicator LEDs.</li>
+</ul>
+
+<h2>Safety design</h2>
+<ul>
+  <li>Distance sensors detect walls and people and stop the robot before contact.</li>
+  <li>A top-mounted emergency stop cuts the robot’s movement immediately.</li>
+  <li>The display angle is designed to suit users of different heights.</li>
+  <li>The robot is intended for flat indoor floors at walking speed.</li>
+</ul>
+
+<h2>Guidance flow</h2>
+<ol>
+  <li>The robot patrols the floor along its route.</li>
+  <li>A visitor presses a destination button.</li>
+  <li>The control system plans the route to that classroom.</li>
+  <li>The robot drives, with the display showing the way; sensors watch for obstacles.</li>
+  <li>The visitor arrives; the robot returns to patrol.</li>
+</ol>
+
+<a class="back-link" href="../documentation/index.html">← Back to documentation</a>
+    </article>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p><strong>ED1B Team 1 — MAPLE</strong><br><small>Your way, our mission.</small></p>
+    <div class="footer-links">
+      <a href="../documentation/index.html">Documentation</a>
+      <a href="https://github.com/ED1BTeam1/documents">GitHub repository</a>
+      <a href="https://ed1bteam1.github.io/documents/">Live site</a>
+    </div>
+    <p><small>© 2026 ED1B Team 1</small></p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Functional and non-functional requirements, prerequisites and acceptance checks for MAPLE.">
+  <meta name="theme-color" content="#1d4ed8">
+  <title>Requirements Definition · MAPLE — ED1B Team 1</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/js/script.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../index.html"><strong>MAPLE</strong><span>ED1B · Team 1</span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <ul>
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../about/index.html">About</a></li>
+      <li><a href="../team/index.html">Team</a></li>
+      <li><a href="../system/index.html">System</a></li>
+      <li><a href="../schedule/index.html">Schedule</a></li>
+      <li><a href="../documentation/index.html" aria-current="page">Documentation</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main" class="container">
+  <div class="doc-layout">
+    <aside class="doc-nav" aria-label="Documentation">
+      <p>Documentation</p>
+      <ul>
+        <li><a href="../documentation/index.html">Overview</a></li>
+        <li><a href="../documentation/project-overview.html">Project Overview</a></li>
+        <li><a href="../documentation/requirements.html" aria-current="page">Requirements</a></li>
+        <li><a href="../documentation/design.html">Design</a></li>
+        <li><a href="../documentation/development.html">Development & Operations</a></li>
+      </ul>
+    </aside>
+    <article class="doc-body">
+<p class="crumbs"><a href="../documentation/index.html">Documentation</a> / Requirements Definition</p>
+<h1>Requirements Definition</h1>
+<p class="lead">What MAPLE must do, how well it must do it, and what has to be ready before it can run at an event.</p>
+
+<h2>Functional requirements</h2>
+<div class="table-wrap">
+  <table>
+    <caption>Required behaviour</caption>
+    <thead>
+      <tr><th scope="col">ID</th><th scope="col">Requirement</th><th scope="col">Detail</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="id"><strong>FR-1</strong></td><td>Patrol</td><td>While no visitor is being guided, the robot moves along the floor’s patrol route.</td></tr>
+      <tr><td class="id"><strong>FR-2</strong></td><td>Select a destination</td><td>A visitor can choose one of six destinations with a button on the top panel.</td></tr>
+      <tr><td class="id"><strong>FR-3</strong></td><td>Guide</td><td>After a selection, the robot leads the visitor to the chosen classroom.</td></tr>
+      <tr><td class="id"><strong>FR-4</strong></td><td>Avoid obstacles</td><td>The robot detects walls and people and stops or adjusts its path.</td></tr>
+      <tr><td class="id"><strong>FR-5</strong></td><td>Show information</td><td>The display shows the guidance and event information.</td></tr>
+      <tr><td class="id"><strong>FR-6</strong></td><td>Stop safely</td><td>The emergency stop button on top stops the robot immediately.</td></tr>
+      <tr><td class="id"><strong>FR-7</strong></td><td>Return to patrol</td><td>After a guide run, the robot resumes its patrol route.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Non-functional requirements</h2>
+<div class="table-wrap">
+  <table>
+    <caption>Quality and constraints</caption>
+    <thead>
+      <tr><th scope="col">ID</th><th scope="col">Requirement</th><th scope="col">Detail</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="id"><strong>NFR-1</strong></td><td>Cost</td><td>Target ¥91,250 per robot — lower than existing guide robots.</td></tr>
+      <tr><td class="id"><strong>NFR-2</strong></td><td>Safety</td><td>No contact with visitors; the robot stops when an obstacle is detected.</td></tr>
+      <tr><td class="id"><strong>NFR-3</strong></td><td>Usability</td><td>Operable by a first-time visitor; the display suits users of different heights.</td></tr>
+      <tr><td class="id"><strong>NFR-4</strong></td><td>Uptime</td><td>Available for multiple hours per charge.</td></tr>
+      <tr><td class="id"><strong>NFR-5</strong></td><td>Maintainability</td><td>Panels and frame give access to parts and wiring for repair.</td></tr>
+      <tr><td class="id"><strong>NFR-6</strong></td><td>Coverage</td><td>One robot serves one floor; movement between floors is out of scope.</td></tr>
+      <tr><td class="id"><strong>NFR-7</strong></td><td>Environment</td><td>Indoor use on flat floors under normal event lighting.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Prerequisites</h2>
+<ul>
+  <li>A route plan for each floor: the destinations and the paths between them.</li>
+  <li>A power outlet and a place to charge the robot between sessions.</li>
+  <li>Enough corridor space for the robot and a visitor to walk together.</li>
+  <li>A staff member who starts, stops and checks the robot during the event.</li>
+  <li>A maintenance plan for fasteners, wheels, battery and software.</li>
+</ul>
+
+<h2>Out of scope for Phase 2</h2>
+<ul>
+  <li>Moving between floors: MAPLE cannot use stairs or an elevator, so each floor needs its own unit.</li>
+  <li>Replacing staff completely: the robot guides to classrooms, but staff still run the event.</li>
+</ul>
+
+<h2>Acceptance checks</h2>
+<ul>
+  <li>The robot stops for a person or wall placed in its path.</li>
+  <li>Each destination button produces the correct guide run.</li>
+  <li>The emergency stop stops the robot within a short distance.</li>
+  <li>The robot completes a guide run and returns to patrol without intervention.</li>
+  <li>The robot runs for a full visiting session on one charge.</li>
+</ul>
+
+<a class="back-link" href="../documentation/index.html">← Back to documentation</a>
+    </article>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p><strong>ED1B Team 1 — MAPLE</strong><br><small>Your way, our mission.</small></p>
+    <div class="footer-links">
+      <a href="../documentation/index.html">Documentation</a>
+      <a href="https://github.com/ED1BTeam1/documents">GitHub repository</a>
+      <a href="https://ed1bteam1.github.io/documents/">Live site</a>
+    </div>
+    <p><small>© 2026 ED1B Team 1</small></p>
+  </div>
+</footer>
+</body>
+</html>
